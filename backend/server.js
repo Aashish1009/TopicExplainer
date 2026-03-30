@@ -9,11 +9,26 @@ const chatRouter = require('./routes/chat');
 
 const app = express();
 
-app.use(cors({
-  origin: process.env.ALLOWED_ORIGIN
-    ? [process.env.ALLOWED_ORIGIN, 'http://localhost:5173']
-    : 'http://localhost:5173',
-}));
+const allowedOrigins = [
+  'http://localhost:5173',
+  ...(process.env.ALLOWED_ORIGIN ? [process.env.ALLOWED_ORIGIN] : []),
+];
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error(`CORS: origin ${origin} not allowed`));
+    }
+  },
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: false,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
