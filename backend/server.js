@@ -11,6 +11,7 @@ const app = express();
 
 const allowedOrigins = [
   'http://localhost:5173',
+  'https://topicexplainer.vercel.app',
   ...(process.env.ALLOWED_ORIGIN ? [process.env.ALLOWED_ORIGIN] : []),
 ];
 
