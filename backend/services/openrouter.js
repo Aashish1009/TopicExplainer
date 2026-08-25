@@ -2,12 +2,9 @@ const fetch = require('node-fetch');
 
 // Free models on OpenRouter (suffix :free = always free tier)
 const OPENROUTER_MODELS = [
-  'google/gemini-2.0-flash-exp:free',
-  'meta-llama/llama-3.3-70b-instruct:free',
-  'deepseek/deepseek-r1-0528:free',
-  'qwen/qwen3-235b-a22b:free',
-  'microsoft/phi-4-reasoning-plus:free',
-  'meta-llama/llama-3.1-8b-instruct:free',
+  'nvidia/nemotron-3.5-lightning:free',
+  'z-ai/glm-5.2:free',
+  'minimax/minimax-m3:free'
 ];
 
 async function streamOpenRouter({ apiKey, messages, onChunk, onDone }) {
