@@ -4,9 +4,6 @@ const Groq = require('groq-sdk');
 const GROQ_MODELS = [
   'llama-3.3-70b-versatile',
   'meta-llama/llama-4-scout-17b-16e-instruct',
-  'moonshotai/kimi-k2-instruct',
-  'qwen/qwen3-32b',
-  'llama-3.1-8b-instant',
 ];
 
 async function streamGroq({ apiKey, messages, onChunk, onDone }) {
