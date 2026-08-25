@@ -2,7 +2,7 @@ const Groq = require('groq-sdk');
 
 // Live free models from Groq API (verified 2025)
 const GROQ_MODELS = [
-  'llama-3.3-70b-versatile',
+  'openai/gpt-oss-120b',
 ];
 
 async function streamGroq({ apiKey, messages, onChunk, onDone }) {
