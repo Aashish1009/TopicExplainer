@@ -3,7 +3,6 @@ const Groq = require('groq-sdk');
 // Live free models from Groq API (verified 2025)
 const GROQ_MODELS = [
   'llama-3.3-70b-versatile',
-  'meta-llama/llama-4-scout-17b-16e-instruct',
 ];
 
 async function streamGroq({ apiKey, messages, onChunk, onDone }) {
